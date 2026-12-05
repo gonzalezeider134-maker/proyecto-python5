@@ -1,0 +1,46 @@
+# MATRIZ DE INVENTARIO
+# [Codigo, Nombre, Stock actual, Stock minimo]
+
+INVENTARIO = [
+    [101, "Camisa Casual", 12, 10],
+    [102, "Pantalon Denim", 4, 10],
+    [103, "Chaqueta Lona", 8, 15],
+    [104, "Zapatos Deportivos", 6, 12],
+    [105, "Gorra", 2, 8]
+]
+
+
+# FUNCION PARA CALCULAR LA CANTIDAD A PEDIR
+def calcular_pedido(stock_actual, stock_minimo):
+
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+
+# FUNCION PARA GENERAR EL INFORME
+def generar_informe(inventario):
+
+    print("\nINFORME DE REABASTECIMIENTO")
+    print("=" * 55)
+
+    for articulo in inventario:
+
+        codigo = articulo[0]
+        nombre = articulo[1]
+        stock_actual = articulo[2]
+        stock_minimo = articulo[3]
+
+        cantidad = calcular_pedido(stock_actual, stock_minimo)
+
+        print(f"Codigo: {codigo}")
+        print(f"Articulo: {nombre}")
+        print(f"Stock actual: {stock_actual}")
+        print(f"Stock minimo: {stock_minimo}")
+        print(f"Cantidad a solicitar: {cantidad}")
+        print("-" * 55)
+
+
+# EJECUCION DEL PROGRAMA
+generar_informe(INVENTARIO)
